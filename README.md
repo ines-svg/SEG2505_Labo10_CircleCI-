@@ -18,8 +18,9 @@ L’APK se trouve dans `app/build/outputs/apk/debug/app-debug.apk`.
 ## CircleCI
 
 La configuration `.circleci/config.yml` définit le workflow `android-ci`.
-Après connexion du dépôt à CircleCI avec un déclencheur sur push, le job exécute
-les tests puis construit l’APK. Il conserve les résultats JUnit, le rapport HTML
+Le projet CircleCI `SEG2505-Ines-lab10` est connecté au dépôt GitHub.
+Le pipeline configuré `build-and-test` utilise `.circleci/config.yml` sur `main`
+et un déclencheur sur tous les pushs. Le job exécute les tests puis construit l’APK. Il conserve les résultats JUnit, le rapport HTML
 et l’APK debug comme artefacts téléchargeables. Cela constitue une mise à
 disposition de l’APK, pas un déploiement en production.
 
@@ -30,3 +31,5 @@ Références :
 - https://docs.gradle.org/current/userguide/compatibility.html
 - https://circleci.com/developer/images/image/cimg/android
 - https://circleci.com/docs/guides/optimize/artifacts/
+
+Projet CircleCI : https://app.circleci.com/pipelines/circleci/L3Za3p1ZHgdgGZTVDJ7bYY/YMx9cZr5q73iBYNogQihW5
