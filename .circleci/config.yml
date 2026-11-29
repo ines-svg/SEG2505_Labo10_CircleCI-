@@ -1,0 +1,39 @@
+version: 2.1
+jobs:
+  test-and-build:
+    docker:
+      - image: cimg/android:2026.11
+    resource_class: medium
+    environment:
+      GRADLE_OPTS: -Dorg.gradle.daemon=false
+    steps:
+      - checkout
+      - run:
+          name: Select Java 21
+          command: |
+            test -d /usr/lib/jvm/java-21-openjdk-amd64
+            echo 'export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64' >> "$BASH_ENV"
+            echo 'export PATH="$JAVA_HOME/bin:$PATH"' >> "$BASH_ENV"
+      - run:
+          name: Check Java and install required Android SDK packages
+          command: |
+            java -version
+            sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - run:
+          name: Run JUnit tests
+          command: ./gradlew --no-daemon --console=plain testDebugUnitTest
+      - store_test_results:
+          path: app/build/test-results/testDebugUnitTest
+      - store_artifacts:
+          path: app/build/reports/tests/testDebugUnitTest
+          destination: junit-report
+      - run:
+          name: Build debug APK
+          command: ./gradlew --no-daemon --console=plain assembleDebug
+      - store_artifacts:
+          path: app/build/outputs/apk/debug/app-debug.apk
+          destination: apk/app-debug.apk
+workflows:
+  android-ci:
+    jobs:
+      - test-and-build
